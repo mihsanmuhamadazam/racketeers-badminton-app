@@ -225,7 +225,7 @@ export default function MatchMixer() {
     setMatchStartTime(Date.now())
   }
 
-  const completeMatch = (winner: 1 | 2 | null) => {
+  const completeMatch = (winner: 1 | 2 | undefined) => {
     if (!currentMatch) return
 
     const duration = Math.round((Date.now() - matchStartTime) / 1000 / 60) // minutes
@@ -247,7 +247,7 @@ export default function MatchMixer() {
       })),
       matches: prev.matches.map(m =>
         m.id === currentMatch.id
-          ? { ...m, completed: true, winner, duration: courtTime }
+          ? { ...m, completed: true as const, winner, duration: courtTime }
           : m
       )
     }))
@@ -458,7 +458,7 @@ export default function MatchMixer() {
 
                 <div className="flex gap-3">
                   <button
-                    onClick={() => completeMatch(null)}
+                    onClick={() => completeMatch(undefined)}
                     className="flex-1 btn-secondary text-sm"
                   >
                     Skip Match
