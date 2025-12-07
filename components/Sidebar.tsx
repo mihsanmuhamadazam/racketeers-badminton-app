@@ -24,7 +24,9 @@ import {
   History,
   Award,
   Bell,
-  HelpCircle
+  HelpCircle,
+  Briefcase,
+  Activity
 } from 'lucide-react'
 
 interface NavSection {
@@ -62,6 +64,7 @@ const navigationSections: NavSection[] = [
     title: 'Profile',
     items: [
       { id: '/card', name: 'Player Card', icon: User, description: 'Your FIFA-style card' },
+      { id: '/bag', name: 'My Bag', icon: Briefcase, description: 'Your equipment inventory', isNew: true },
       { id: '/racket', name: 'Racket Setup', icon: Target, description: 'Sweet spot visualizer' },
     ]
   },
@@ -70,6 +73,7 @@ const navigationSections: NavSection[] = [
     items: [
       { id: '/smash', name: 'Smash Meter', icon: Zap, description: 'Calculate smash speed' },
       { id: '/reaction', name: 'Reaction Test', icon: MousePointer2, description: 'Test your reflexes' },
+      { id: '/body', name: 'Body Tracker', icon: Activity, description: 'Injury & recovery', isNew: true },
     ]
   },
   {
